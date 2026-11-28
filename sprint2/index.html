@@ -1037,7 +1037,245 @@ ls recup_zeros.1</code></pre>
 
   <article class="apartat" id="apartat4">
     <h2>4. Gestió d'usuaris i grups i permisos</h2>
-   <b> <p>Pràctica Pixel forge</p></b>
+   
+     <h2>1. Què és la gestió d'usuaris?</h2>
+            <p>
+                La gestió d'usuaris en Linux consisteix a crear,
+                modificar i eliminar comptes d'usuari. També permet
+                controlar els permisos i decidir què pot fer cada
+                persona dins del sistema.
+            </p>
+            <p>
+                És important perquè ajuda a protegir els fitxers
+                i evita que qualsevol persona puga modificar
+                coses importants de l'ordinador.
+            </p>
+        </section>
+
+        <section id="usuaris">
+            <h2>2. Tipus d'usuaris</h2>
+
+            <h3>Usuari normal</h3>
+            <p>
+                És un compte que utilitza una persona per treballar
+                amb l'ordinador. Té permisos limitats i no pot
+                modificar totes les parts del sistema.
+            </p>
+
+            <h3>Usuari administrador</h3>
+            <p>
+                És un usuari que pot realitzar tasques importants,
+                com instal·lar programes, modificar configuracions
+                i gestionar altres usuaris.
+            </p>
+
+            <h3>Usuari root</h3>
+            <p>
+                És el superusuari de Linux. Té tots els permisos
+                del sistema i pot modificar qualsevol fitxer.
+            </p>
+
+            <h3>UID</h3>
+            <p>
+                És el número d'identificació que Linux assigna
+                a cada usuari.
+            </p>
+
+            <h3>Directori personal</h3>
+            <p>
+                És la carpeta pròpia de cada usuari, on guarda
+                els seus documents i configuracions.
+                Normalment es troba dins de <code>/home</code>.
+            </p>
+        </section>
+
+        <section id="grups">
+            <h2>3. Grups d'usuaris</h2>
+
+            <p>
+                Un grup és un conjunt d'usuaris que comparteixen
+                permisos. Serveix per organitzar millor els comptes
+                i controlar l'accés als fitxers.
+            </p>
+
+            <h3>Grup principal</h3>
+            <p>
+                És el grup que Linux assigna com a principal
+                a cada usuari.
+            </p>
+
+            <h3>Grups secundaris</h3>
+            <p>
+                Són altres grups als quals pot pertànyer un usuari
+                per aconseguir permisos addicionals.
+            </p>
+
+            <h3>Ordres per treballar amb grups</h3>
+            <pre><code>groups
+groups ona
+sudo groupadd alumnes
+sudo usermod -aG alumnes ona</code></pre>
+        </section>
+
+        <section id="ordres">
+            <h2>4. Ordres importants</h2>
+
+            <p><code>whoami</code> – Mostra quin usuari estem utilitzant.</p>
+
+            <p><code>who</code> – Mostra els usuaris que tenen una sessió oberta.</p>
+
+            <p><code>adduser</code> – Crea un usuari nou.</p>
+
+            <p><code>deluser</code> – Elimina un usuari.</p>
+
+            <p><code>usermod</code> – Modifica les dades d'un usuari.</p>
+
+            <p><code>passwd</code> – Permet canviar una contrasenya.</p>
+
+            <p><code>su</code> – Permet canviar d'usuari.</p>
+
+            <p><code>sudo</code> – Executa ordres amb permisos d'administrador.</p>
+
+            <p><code>id</code> – Mostra l'identificador i els grups d'un usuari.</p>
+
+            <p><code>getent passwd</code> – Mostra informació dels comptes d'usuari.</p>
+
+            <h3>Exemple de creació d'un usuari</h3>
+            <pre><code>sudo adduser ona</code></pre>
+
+            <h3>Exemple de canvi de contrasenya</h3>
+            <pre><code>sudo passwd ona</code></pre>
+
+            <h3>Exemple per eliminar un usuari</h3>
+            <pre><code>sudo deluser ona</code></pre>
+        </section>
+
+        <section id="permisos">
+            <h2>5. Permisos dels fitxers</h2>
+
+            <p>
+                Els permisos indiquen què pot fer cada usuari
+                amb un fitxer o una carpeta.
+            </p>
+
+            <h3>Tipus de permisos</h3>
+
+            <ul>
+                <li><b>r (Read):</b> permet llegir.</li>
+                <li><b>w (Write):</b> permet escriure o modificar.</li>
+                <li><b>x (Execute):</b> permet executar un fitxer.</li>
+            </ul>
+
+            <h3>Ordres per modificar permisos</h3>
+
+            <pre><code>ls -l
+chmod 755 fitxer.txt
+chown ona:ona fitxer.txt</code></pre>
+
+            <p>
+                L'ordre <code>chmod</code> serveix per canviar
+                els permisos i <code>chown</code> per canviar
+                el propietari d'un fitxer.
+            </p>
+        </section>
+
+        <section id="fitxers">
+            <h2>6. Fitxers importants de Linux</h2>
+
+            <h3>/etc/passwd</h3>
+            <p>
+                Guarda informació dels usuaris, com el seu nom,
+                identificador i directori personal.
+            </p>
+
+            <h3>/etc/shadow</h3>
+            <p>
+                Guarda les contrasenyes en format de resum
+                criptogràfic i altra informació relacionada.
+            </p>
+
+            <h3>/etc/group</h3>
+            <p>
+                Conté informació dels grups que existeixen
+                al sistema.
+            </p>
+
+            <h3>/etc/skel</h3>
+            <p>
+                Conté fitxers i carpetes que es copien al
+                directori personal quan es crea un usuari nou.
+            </p>
+
+            <h3>/etc/adduser.conf</h3>
+            <p>
+                És el fitxer de configuració de l'ordre adduser.
+                Permet establir alguns valors per defecte
+                quan es creen usuaris.
+            </p>
+        </section>
+
+        <section>
+            <h2>7. Creació i modificació d'usuaris</h2>
+
+            <p>
+                Quan creem un usuari nou, Linux li assigna
+                un identificador, crea el seu directori personal
+                i configura els seus fitxers inicials.
+            </p>
+
+            <h3>Crear un usuari</h3>
+            <pre><code>sudo adduser marc</code></pre>
+
+            <h3>Afegir un usuari a un grup</h3>
+            <pre><code>sudo usermod -aG sudo marc</code></pre>
+
+            <h3>Canviar el nom d'un usuari</h3>
+            <pre><code>sudo usermod -l nou_nom marc</code></pre>
+
+            <h3>Bloquejar un compte</h3>
+            <pre><code>sudo passwd -l marc</code></pre>
+
+            <h3>Desbloquejar un compte</h3>
+            <pre><code>sudo passwd -u marc</code></pre>
+        </section>
+
+        <section id="seguretat">
+            <h2>8. Seguretat dels usuaris</h2>
+
+            <p>
+                La seguretat és molt important en la gestió
+                d'usuaris. Cada persona ha de tenir els permisos
+                necessaris per fer la seua feina, però no més.
+            </p>
+
+            <ul>
+                <li>Utilitzar contrasenyes segures.</li>
+                <li>No compartir les contrasenyes.</li>
+                <li>No utilitzar root per a tasques normals.</li>
+                <li>Donar només els permisos necessaris.</li>
+                <li>Eliminar els comptes que ja no s'utilitzen.</li>
+                <li>Revisar els grups i permisos dels usuaris.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>9. Per què és important?</h2>
+
+            <p>
+                La gestió d'usuaris permet tenir un sistema
+                més ordenat i segur. Gràcies a ella podem
+                controlar qui entra a l'ordinador, quins
+                permisos té i quins fitxers pot utilitzar.
+            </p>
+
+            <p>
+                També ajuda a evitar errors i accessos
+                no autoritzats, especialment quan diversos
+                usuaris comparteixen el mateix ordinador.
+            </p>
+    
+    
+    <b> <p>Pràctica Pixel forge</p></b>
 
     <p> 4.1 Primera part </p>
     
