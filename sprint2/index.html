@@ -1029,7 +1029,174 @@ ls recup_zeros.1</code></pre>
   <!-- Apartats pendents -->
   <article class="apartat" id="apartat3">
     <h2>3. Còpies de seguretat i automatització de tasques</h2>
-    <p>Contingut pendent.</p>
+
+<h2>1. Teoria de les còpies de seguretat</h2>
+
+        <p>
+            Les còpies de seguretat serveixen per guardar una còpia dels nostres
+            arxius. Així, si perdem informació o tenim algun problema amb
+            l'ordinador, podem recuperar els nostres documents.
+        </p>
+
+        <h3>1.1. Còpia completa</h3>
+        <p>
+            És una còpia de tots els arxius i carpetes que volem guardar.
+            És fàcil de recuperar, però ocupa més espai i tarda més temps.
+        </p>
+
+        <h3>1.2. Còpia diferencial</h3>
+        <p>
+            Guarda els canvis que s'han fet des de l'última còpia completa.
+            Cada vegada pot ocupar més espai, però per recuperar els arxius
+            només necessitem l'última còpia completa i l'última diferencial.
+        </p>
+
+        <h3>1.3. Còpia incremental</h3>
+        <p>
+            Guarda només els canvis que s'han fet des de l'última còpia,
+            siga completa o incremental. Ocupa menys espai i tarda menys,
+            però per recuperar-ho necessitem totes les còpies de la cadena.
+        </p>
+
+
+     <h2>2. Comandes</h2>
+
+        <p>
+            En Linux podem utilitzar diferents comandes per copiar i guardar
+            els nostres arxius.
+        </p>
+
+        <h3>2.1. cp</h3>
+        <p>
+            La comanda cp serveix per copiar fitxers i carpetes d'un lloc
+            a un altre.
+        </p>
+
+        <pre>cp document.txt /home/usuari/Copies/</pre>
+
+        <p>
+            Aquest exemple copia el document a la carpeta Copies.
+        </p>
+
+        <h3>2.2. rsync</h3>
+        <p>
+            La comanda rsync serveix per copiar i sincronitzar arxius
+            entre carpetes. També pot copiar només els canvis que hi ha.
+        </p>
+
+        <pre>rsync -av carpeta/ copia/</pre>
+
+        <p>
+            Aquest exemple copia el contingut d'una carpeta a una altra.
+        </p>
+
+        <h3>2.3. dd</h3>
+        <p>
+            La comanda dd serveix per fer còpies exactes de dades o discos.
+            És una eina més avançada i s'ha d'utilitzar amb molta cura.
+        </p>
+
+        <pre>dd if=origen of=copia.img</pre>
+
+        <p>
+            En aquest exemple, if indica l'origen i of indica on es guarda
+            la còpia.
+        </p>
+
+    <h2>3. Programes</h2>
+
+        <p>
+            També hi ha programes que ens ajuden a fer còpies de seguretat
+            sense haver d'escriure tantes comandes.
+        </p>
+
+        <h3>3.1. Déjà Dup</h3>
+        <p>
+            Déjà Dup és un programa gràfic d'Ubuntu que permet fer còpies
+            de seguretat de manera fàcil. Podem triar quines carpetes volem
+            guardar i també recuperar els nostres arxius.
+        </p>
+
+        <p>
+            Permet fer còpies completes i incrementals, i es pot configurar
+            perquè les còpies es facen automàticament.
+        </p>
+
+        <h3>3.2. Duplicity</h3>
+        <p>
+            Duplicity és un programa que fa còpies de seguretat i guarda
+            els canvis dels arxius. També permet protegir les còpies amb
+            xifratge perquè altres persones no puguen llegir la informació.
+        </p>
+
+        <p>
+            S'utilitza principalment des de la terminal i pot guardar
+            les còpies en diferents llocs.
+        </p>
+
+    <h2>4. Automatització</h2>
+
+        <p>
+            L'automatització serveix perquè l'ordinador faça tasques
+            automàticament, sense que nosaltres hàgem d'estar pendents.
+            Per exemple, podem programar còpies de seguretat.
+        </p>
+
+        <h3>4.1. cron</h3>
+        <p>
+            Cron és una eina de Linux que permet programar tasques perquè
+            s'executen en una hora o un dia determinat.
+        </p>
+
+        <p>
+            Per exemple, podem fer que una còpia de seguretat es faça
+            cada dia a les 22:00.
+        </p>
+
+        <pre>crontab -e</pre>
+
+        <p>
+            Aquesta comanda permet obrir i editar la llista de tasques
+            programades de l'usuari.
+        </p>
+
+        <h3>4.2. anacron</h3>
+        <p>
+            Anacron també serveix per programar tasques, però està pensat
+            per a ordinadors que no estan sempre encesos.
+        </p>
+
+        <p>
+            Si l'ordinador estava apagat quan tocava fer una tasca,
+            anacron pot executar-la quan torne a estar encés.
+        </p>
+    
+    
+    <p>El Joc sis sales</p>
+
+    <p>Sala 0</p>
+
+     <img src="img/sala0.png">
+
+<p>Sala 1</p>
+     <img src="img/sala1.png">
+
+<p>Sala 2</p>
+     <img src="img/sala2.png">
+
+<p>Sala 3</p>
+     <img src="img/sala3.png">
+
+<p>Sala 4</p>
+     <img src="img/sala4.png">
+
+<p>Sala 5</p>
+     <img src="img/sala5.png">
+
+    <p>Sala 6</p>
+     <img src="img/sala6.png">
+
+    
     <p class="tornar-index">
       <a href="#index-apartats">↑ Tornar a l'índex</a>
     </p>
