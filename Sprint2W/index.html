@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprint 3 · Seguretat i administració</title>
+<title>Sprint 2 · El duel Windows contra Ubuntu</title>
 <link rel="stylesheet" href="../css/estils.css">
 </head>
 <body>
@@ -15,58 +15,256 @@
     <a href="https://github.com/" target="_blank" rel="noopener">Codi a GitHub ↗</a>
   </nav>
   <div class="hero-titol">
-    <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Índex de sprints</a> / Sprint 3</p>
-    <h1>Sprint 3 · Seguretat i administració</h1>
-    <p class="subtitol">Índex d'apartats d'aquest sprint</p>
+    <p class="miguetes"><a href="../index.html">Portada</a> / <a href="../sprints.html">Índex de sprints</a> / Sprint 2</p>
+    <h1>Sprint 2 · El duel Windows contra Ubuntu</h1>
+    <p class="subtitol">Processos, formateig, particions, usuaris i permisos, còpies i tasques programades a Windows</p>
   </div>
 </header>
 
 <main class="contenidor">
   <section class="panell">
+
+    <h2>Quina pràctica és aquesta?</h2>
+    <p>Aquesta pàgina documenta la pràctica <strong>«El duel · Windows contra Ubuntu»</strong>
+       del Sprint 2. Al Sprint 2 vam fer amb Ubuntu la gestió de processos, particions,
+       usuaris, permisos i còpies de seguretat. En aquesta pràctica es repeteixen
+       <strong>les mateixes feines amb Windows 10/11</strong>, en cinc assalts, per comparar
+       els dos sistemes i veure què fa millor cadascun.</p>
+    <p>Cada assalt acaba davant d’una <strong>porta</strong>: un script de PowerShell
+       (<code>C:\duel\porta.ps1</code>) comprova que la feina està ben feta i, només llavors,
+       dona una <strong>clau</strong>. Les cinc claus juntes formen la <strong>frase secreta</strong>.</p>
+    <p><strong>Preparació del ring:</strong> a la màquina virtual (VirtualBox) s’ha afegit un
+       disc virtual nou d’1 GB, s’ha inicialitzat amb taula de particions GPT i s’hi ha creat un
+       volum NTFS amb la lletra <code>E:</code> i l’etiqueta <code>PROVES</code>. També s’han creat la
+       carpeta de treball <code>C:\duel</code> i l’script de les portes.</p>
+
+
+    <img src="capt1.png" alt="Explorador de fitxers amb la unitat PROVES (E:) d’1 GB">
+    <p><em>Captura 1:</em> Unitat PROVES (E:) creada i formatada en NTFS.</p>
+    <img src="capt2.png" alt="PowerShell amb la porta 1 encara tancada abans de fer res">
+    <p><em>Captura 2:</em> La porta 1 tancada abans de començar l’assalt.</p>
+
     <a id="index-apartats"></a>
     <table class="taula-apartats">
       <thead>
         <tr><th>#</th><th>Apartat</th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td><a href="#apartat1">Tallafocs i control d'accés</a></td></tr>
-        <tr><td>2</td><td><a href="#apartat2">Còpies de seguretat</a></td></tr>
-        <tr><td>3</td><td><a href="#apartat3">Monitorització del sistema</a></td></tr>
+        <tr><td>1</td><td><a href="#apartat1">Assalt 1 · Processos</a></td></tr>
+        <tr><td>2</td><td><a href="#apartat2">Assalt 2 · Formateig</a></td></tr>
+        <tr><td>3</td><td><a href="#apartat3">Assalt 3 · Particions i sistemes de fitxers</a></td></tr>
+        <tr><td>4</td><td><a href="#apartat4">Assalt 4 · Usuaris i permisos</a></td></tr>
+        <tr><td>5</td><td><a href="#apartat5">Assalt 5 · Còpies i tasques programades</a></td></tr>
+        <tr><td>6</td><td><a href="#apartat6">Resultat final i frase secreta</a></td></tr>
       </tbody>
     </table>
 
+    <!-- ASSALT 1 -->
     <article class="apartat" id="apartat1">
-      <h2>1. Tallafocs i control d'accés</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Un
-         <strong>tallafocs</strong> ben configurat només obre els ports que
-         realment es fan servir.</p>
-      <ul>
-        <li>Consultar les regles actives.</li>
-        <li>Obrir només els ports necessaris.</li>
-        <li>Bloquejar la resta de trànsit entrant.</li>
-      </ul>
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+      <h2>1. Assalt 1 · Processos</h2>
+      <p>Un <strong>procés</strong> és un programa en execució. Cada procés té un identificador
+         (<strong>PID</strong>) i una <strong>prioritat</strong> que indica al sistema quanta CPU
+         li ha de donar respecte dels altres. Baixar la prioritat d’un procés que gasta molta CPU
+         permet que la resta de programes segueixin anant bé.</p>
+      <p>Es va crear un «minador» (una finestra de PowerShell amb un bucle infinit), es va trobar
+         amb l’Administrador de tareas, se li va baixar la prioritat a <em>Baja</em>, es va
+         suspendre i reprendre amb el Monitor de recursos, i finalment es va acabar.</p>
+<pre><code>Start-Process powershell -ArgumentList '-NoExit','-Command','while ($true) {}'
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Id, ProcessName, CPU
+(Get-Process -Id 3480).PriorityClass = 'Idle'
+Get-Process -Id 3480 | Select-Object Id, ProcessName, PriorityClass
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 1</code></pre>
+      <p>A més, a la pestanya d’arrencada de l’Administrador de tareas es pot veure
+         l’<strong>impacte d’inici</strong> de cada programa (a la captura, OneDrive és d’impacte
+         <em>Alto</em> i Windows Security notification de <em>Bajo</em>).</p>
+      <img src="capt3.png" alt="Pestanya Detalles de l’Administrador de tareas amb el powershell.exe del minador i la prioritat Baja">
+      <p><em>Captura 3:</em> Detalles: el minador amb la prioritat canviada a Baja.</p>
+      <img src="capt7.png" alt="Get-Process mostrant el PID 3480 amb prioritat Idle i la porta 1 oberta">
+      <p><em>Captura 7:</em> Comprovació amb PowerShell: prioritat Idle i porta 1 oberta.</p>
+      <img src="capt4.png" alt="PowerShell amb la porta 1 oberta i la clau de l’assalt 1">
+      <p><em>Captura 4:</em> Porta 1 oberta amb la clau +1000.</p>
+      <img src="capt5.png" alt="Monitor de recursos amb el powershell.exe del minador suspès, amb ús de CPU a 0">
+      <p><em>Captura 5:</em> Monitor de recursos amb el minador suspès (CPU a 0).</p>
+      <img src="capt6.png" alt="Pestanya d’arrencada de l’Administrador de tareas amb la columna d’impacte d’inici">
+      <p><em>Captura 6:</em> Pestanya d’arrencada amb la columna d’impacte d’inici (OneDrive: Alto; Windows Security: Bajo).</p>
+      <p><strong>Clau de l’assalt 1:</strong> <code>+1000</code></p>
+      <p><strong>Marcador:</strong> Windows guanya veient-ho tot en una finestra i mesurant
+         l’impacte d’inici; Ubuntu guanya amb ordres curtes i podent deixar un procés funcionant
+         amb <code>nohup</code>. El <em>Suspender proceso</em> de Windows equival a
+         <code>kill -STOP</code> d’Ubuntu.</p>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l’índex</a></p>
     </article>
+
+    <!-- ASSALT 2 -->
     <article class="apartat" id="apartat2">
-      <h2>2. Còpies de seguretat</h2>
-      <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Una
-         política de <strong>còpies de seguretat</strong> periòdiques evita
-         perdre informació important.</p>
-      <img src="../img/exemple.svg" alt="Exemple de captura de pantalla d'una còpia de seguretat">
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+      <h2>2. Assalt 2 · Formateig</h2>
+      <p><strong>Formatar</strong> és preparar un volum amb un sistema de fitxers. Un
+         <strong>formateig ràpid</strong> només esborra l’índex de fitxers, i les dades continuen
+         al disc fins que se sobreescriuen, de manera que es poden recuperar. Un
+         <strong>formateig complet</strong> escriu zeros a tot el disc (des de Windows Vista) i les
+         dades ja no es poden recuperar.</p>
+      <p>Es van copiar a <code>E:</code> una foto (<code>foto.jpg</code>) i un PDF
+         (<code>apunts.pdf</code>), es va calcular el seu hash SHA-256 i es va fer un formateig
+         ràpid. Amb <strong>PhotoRec</strong> (el mateix programa que a Ubuntu) es van recuperar els
+         dos fitxers, i els hashes coincideixen amb els originals. Després es va fer un formateig
+         complet i PhotoRec ja no va trobar res.</p>
+<pre><code>Get-FileHash E:\* | Select-Object Hash, Path | Out-File C:\duel\originals.txt
+Get-Content C:\duel\originals.txt
+Get-FileHash C:\duel\recup_dir.1\*
+Format-Volume -DriveLetter E -FileSystem NTFS -Full
+Get-ChildItem C:\duel\despres -Recurse
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 2</code></pre>
+      <img src="capt8.png" alt="Hashes dels originals i dels fitxers recuperats, iguals, i la porta 2 oberta">
+      <p><em>Captura 8:</em> Els hashes dels originals i dels recuperats són iguals, i la porta 2 oberta (clau D'AURA).</p>
+      <img src="capt9.png" alt="Carpeta despres sense cap fitxer recuperat després del formateig complet">
+      <p><em>Captura 9:</em> Després del formateig complet no es recupera cap fitxer.</p>
+      <p><strong>Clau de l’assalt 2:</strong> <code>D'AURA</code></p>
+      <p><strong>Marcador:</strong> Windows guanya perquè el formateig complet esborra les dades de
+         veritat sense cap ordre més; Ubuntu guanya perquè les eines (<code>dd</code>,
+         <code>strings</code>, <code>sha256sum</code>) ja hi són al sistema, mentre que a Windows
+         hem hagut de descarregar PhotoRec.</p>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l’índex</a></p>
     </article>
+
+    <!-- ASSALT 3 -->
     <article class="apartat" id="apartat3">
-      <h2>3. Monitorització del sistema</h2>
-      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-         nisi ut aliquip ex ea commodo consequat. Monitoritzar l'ús de
-         <strong>CPU, memòria i disc</strong> ajuda a detectar problemes abans
-         que afectin el servei.</p>
-      <ul>
-        <li>Revisar l'ús de recursos amb eines del sistema.</li>
-        <li>Configurar alertes davant valors anormals.</li>
-      </ul>
-      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+      <h2>3. Assalt 3 · Particions i sistemes de fitxers</h2>
+      <p>Una <strong>partició</strong> és una divisió d’un disc que el sistema veu com un volum
+         independent. Un <strong>sistema de fitxers</strong> (aquí NTFS) organitza com es guarden les
+         dades, i la <strong>mida de clúster</strong> és la unitat mínima d’espai que ocupa un fitxer:
+         un fitxer de 3000 bytes ocupa un clúster sencer. Un volum també es pot
+         <strong>muntar dins d’una carpeta</strong> en lloc d’una lletra d’unitat.</p>
+      <p>Amb Administración de discos es va reduir el volum <code>E:</code> (a 606 MB), es va crear un
+         volum NTFS nou de 400 MB amb clústers de 64 KiB, etiqueta <code>RADIOLOGIA</code>, muntat a
+         <code>C:\duel\radiologia</code>. Es va comprovar amb <code>fsutil</code> que els bytes per
+         clúster són 65536, i es va crear un informe de 3000 bytes que ocupa 64 KB al volum nou però
+         només 4 KB a <code>E:</code> (clústers de 4 KiB).</p>
+<pre><code>New-Item -ItemType Directory C:\duel\radiologia
+fsutil fsinfo ntfsinfo C:\duel\radiologia\
+Set-Content -Path C:\duel\radiologia\informe.txt -Value ('A' * 3000) -NoNewline
+Copy-Item C:\duel\radiologia\informe.txt E:\
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 3</code></pre>
+      <img src="capt10.png" alt="Administración de discos amb el disc 1: PROVES de 606 MB i RADIOLOGIA de 400 MB">
+      <p><em>Captura 10:</em> Administración de discos: volums PROVES (606 MB) i RADIOLOGIA (400 MB).</p>
+      <img src="capt11.png" alt="Sortida de fsutil amb Bytes por clúster 65536">
+      <p><em>Captura 11:</em> <code>fsutil</code>: bytes per clúster = 65536.</p>
+      <img src="capt12.png" alt="Propiedades de l’informe al volum RADIOLOGIA: Tamaño en disco 64 KB">
+      <p><em>Captura 12:</em> Informe al volum RADIOLOGIA: 3000 bytes, 64 KB en disc.</p>
+      <img src="capt14.png" alt="Propiedades de l’informe a la unitat E: Tamaño en disco 4 KB">
+      <p><em>Captura 14:</em> Informe a <code>E:</code>: 3000 bytes, 4 KB en disc.</p>
+      <img src="capt13.png" alt="PowerShell amb la porta 3 oberta i la clau de l’assalt 3">
+      <p><em>Captura 13:</em> Porta 3 oberta amb la clau DUEL.</p>
+      <p><strong>Clau de l’assalt 3:</strong> <code>DUEL</code></p>
+      <p><strong>Marcador:</strong> Windows guanya encongint un volum amb dades sense desmuntar-lo i
+         fent-ho tot des d’un assistent; Ubuntu guanya perquè llegeix i escriu NTFS, mentre que
+         Windows no pot muntar un disc ext4.</p>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l’índex</a></p>
     </article>
+
+    <!-- ASSALT 4 -->
+    <article class="apartat" id="apartat4">
+      <h2>4. Assalt 4 · Usuaris i permisos</h2>
+      <p>Un <strong>usuari</strong> és un compte amb què s’entra al sistema, i un
+         <strong>grup</strong> agrupa usuaris per donar-los permisos de cop. Els
+         <strong>permisos NTFS</strong> (ACL) indiquen qui pot llegir, escriure, modificar o tenir
+         control total d’una carpeta. Amb la <strong>herència</strong> una carpeta copia els permisos
+         de la carpeta pare, i es pot desactivar. La pestanya <strong>Acceso efectivo</strong> calcula
+         els permisos reals d’un usuari sumant grups i permisos heretats.</p>
+      <p>Es van crear els usuaris <code>ona</code> i <code>pau</code> i el grup <code>artistes</code>
+         (amb només l’Ona). A la carpeta <code>C:\PixelForge\art</code> es va desactivar la herència,
+         es van treure els grups Usuarios i Usuarios autentificados i es va donar permís de
+         <em>Modificar</em> al grup <code>artistes</code>. Amb <code>runas</code> es va comprovar que
+         en Pau rep «Acceso denegado» i l’Ona pot crear fitxers.</p>
+<pre><code>net user ona Pixel.2026 /add
+net user pau Pixel.2026 /add
+net localgroup artistes /add
+net localgroup artistes ona /add
+icacls C:\PixelForge\art /inheritance:d
+icacls C:\PixelForge\art /remove:g *S-1-5-32-545 *S-1-5-11
+icacls C:\PixelForge\art /grant "artistes:(OI)(CI)M"
+icacls C:\PixelForge\art
+runas /user:pau cmd
+echo hola &gt; C:\PixelForge\art\pau.txt
+runas /user:ona cmd
+echo hola &gt; C:\PixelForge\art\ona.txt
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 4</code></pre>
+      <img src="capt15.png" alt="Acceso efectivo de l’usuari pau amb tots els permisos denegats">
+      <p><em>Captura 15:</em> Acceso efectivo d’en Pau: tot amb creu.</p>
+      <img src="capt16.png" alt="Sortida d’icacls de la carpeta C:\PixelForge\art">
+      <p><em>Captura 16:</em> <code>icacls</code> de la carpeta: només administradors, sistema i el grup artistes (M).</p>
+      <img src="capt17.png" alt="Prova amb runas com a pau: Acceso denegado">
+      <p><em>Captura 17:</em> Prova com a Pau: «Acceso denegado».</p>
+      <img src="capt18.png" alt="Prova amb runas com a ona: el fitxer es crea sense error">
+      <p><em>Captura 18:</em> Prova com a Ona: el fitxer es crea correctament.</p>
+      <img src="capt19.png" alt="PowerShell amb la porta 4 oberta i la clau de l’assalt 4">
+      <p><em>Captura 19:</em> Porta 4 oberta amb la clau SUPERAT.</p>
+      <p><strong>Clau de l’assalt 4:</strong> <code>SUPERAT</code></p>
+      <p><strong>Marcador:</strong> Windows guanya amb permisos molt detallats (incloent denegar) i
+         Acceso efectivo; Ubuntu guanya amb un model simple (rwx), <code>chmod</code> en una línia i
+         <code>sudo</code> per fer d’administrador només en una ordre.</p>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l’índex</a></p>
+    </article>
+
+    <!-- ASSALT 5 -->
+    <article class="apartat" id="apartat5">
+      <h2>5. Assalt 5 · Còpies i tasques programades</h2>
+      <p>Una <strong>còpia de seguretat</strong> és un duplicat de les dades per poder-les recuperar si
+         es perden. <strong>Robocopy</strong> és l’eina de còpia de Windows; amb <code>/MIR</code> fa un
+         <em>mirall</em> (copia i també esborra del destí el que ja no existeix a l’origen). Una
+         <strong>tasca programada</strong> executa una ordre automàticament a una hora o davant d’un
+         esdeveniment; al Programador de tareas fa de <code>cron</code>, i la casella
+         <em>Ejecutar la tarea lo antes posible si no hubo inicio programado</em> fa de
+         <code>anacron</code>.</p>
+      <p>Es va fer una còpia de <code>C:\PixelForge</code> a <code>E:\copies\pixelforge</code>, i es va
+         esborrar <code>ona.txt</code> de l’original. Amb <code>/L</code> (simulació, com
+         <code>--dry-run</code>) es va veure que <code>/MIR</code> l’hauria esborrat també de la còpia
+         (<em>*Archivo EXTRA</em>), el mateix parany que <code>rsync --delete</code>. Després es va crear
+         la tasca <code>Copia de la nit</code> amb dos desencadenadors (cada dia a les 2:00 i en iniciar
+         sessió) i es va executar, deixant el resultat a <code>copia.log</code>.</p>
+<pre><code>robocopy C:\PixelForge E:\copies\pixelforge /MIR
+Remove-Item C:\PixelForge\art\ona.txt
+robocopy C:\PixelForge E:\copies\pixelforge /MIR /L
+robocopy E:\copies\pixelforge\art C:\PixelForge\art ona.txt
+robocopy C:\PixelForge E:\copies\pixelforge /MIR /LOG+:E:\copies\copia.log
+Get-Content E:\copies\copia.log -Tail 8
+powershell -ExecutionPolicy Bypass -File C:\duel\porta.ps1 5</code></pre>
+      <img src="capt20.png" alt="Sortida de robocopy amb /L mostrant *Archivo EXTRA ona.txt">
+      <p><em>Captura 20:</em> <code>robocopy /MIR /L</code> amb <em>*Archivo EXTRA</em> per a <code>ona.txt</code>.</p>
+      <img src="capt21.png" alt="Propietats de la tasca Copia de la nit amb els dos desencadenadors">
+      <p><em>Captura 21:</em> Tasca <code>Copia de la nit</code>: desencadenadors diari (2:00) i en iniciar sessió.</p>
+      <img src="capt22.png" alt="Final de copia.log i porta oberta amb la clau de l’assalt 5">
+      <p><em>Captura 22:</em> Final de <code>copia.log</code> i porta oberta (clau BRO).</p>
+      <p><strong>Clau de l’assalt 5:</strong> <code>BRO</code></p>
+      <p><strong>Marcador:</strong> Windows guanya amb una sola eina que fa de cron i d’anacron, amb
+         historial; Ubuntu guanya perquè una tasca de cron és una línia de text fàcil de copiar, i
+         <code>rsync</code> copia directament a una altra màquina per SSH.</p>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l’índex</a></p>
+    </article>
+
+    <!-- FINAL -->
+    <article class="apartat" id="apartat6">
+      <h2>6. Resultat final i frase secreta</h2>
+      <p>Ajuntant en ordre les claus de les cinc portes s’obté la frase secreta:</p>
+      <p><strong>+1000 D'AURA DUEL SUPERAT BRO</strong></p>
+      <table class="taula-apartats">
+        <thead>
+          <tr><th>Assalt</th><th>El millor de Windows</th><th>El millor d’Ubuntu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Processos</td><td>Tot en una finestra, impacte d’inici</td><td>Ordres curtes, senyals i <code>nohup</code></td></tr>
+          <tr><td>Formateig</td><td>El formateig complet escriu zeros</td><td>Les eines de recuperació al sistema</td></tr>
+          <tr><td>Particions</td><td>Encongir un volum en calent</td><td>Llegeix NTFS; Windows no llegeix ext4</td></tr>
+          <tr><td>Usuaris i permisos</td><td>Permisos detallats i Acceso efectivo</td><td>Model rwx simple i <code>sudo</code></td></tr>
+          <tr><td>Còpies i tasques</td><td>Programador de tareas: cron i anacron alhora</td><td>Tasques en text, còpies remotes amb <code>rsync</code></td></tr>
+        </tbody>
+      </table>
+      <p><strong>Conclusió:</strong> no hi ha un guanyador absolut. Windows és més còmode i visual
+         (assistents, Acceso efectivo, un sol programador de tasques), i Ubuntu és més simple,
+         ràpid amb ordres i fàcil d’automatitzar. Un bon tècnic de sistemes tria l’eina que va millor
+         per a cada feina.</p>
+      <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l’índex</a></p>
+    </article>
+
   </section>
 </main>
 
@@ -77,7 +275,7 @@
     </a>
     <span>Contingut sota llicència <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a></span>
   </p>
-  <p class="autoria">Autor/a: <strong>Nom Cognom1 Cognom2</strong> · Pràctica 0 · Sistemes Operatius (ISOPJ1)</p>
+  <p class="autoria">Autor/a: <strong>Nom Cognom1 Cognom2</strong> · Sprint 2 · El duel Windows contra Ubuntu · Sistemes Operatius (ISOPJ1)</p>
 </footer>
 
 </body>
